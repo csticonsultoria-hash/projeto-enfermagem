@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema Médico</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1>Bem-vindo, <span id="user-name">Carregando...</span></h1>
+                <p>Gerencie suas atividades e medicamentos</p>
+            </div>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Ficha Médica -->
+            <div class="card">
+                <h3><i class="fas fa-notes-medical"></i> Minha Ficha Médica</h3>
+                <div id="medical-record">
+                    <button onclick="openMedicalModal()" class="btn-edit">
+                        <i class="fas fa-edit"></i> Editar Ficha
+                    </button>
+                    <div id="medical-info"></div>
+                </div>
+            </div>
+
+            <!-- Atividades Diárias -->
+            <div class="card">
+                <h3><i class="fas fa-running"></i> Atividades de Hoje</h3>
+                <button onclick="openActivityModal()" class="btn-add">
+                    <i class="fas fa-plus"></i> Registrar Atividade
+                </button>
+                <div id="activities-list"></div>
+            </div>
+
+            <!-- Controle de Medicação -->
+            <div class="card">
+                <h3><i class="fas fa-pills"></i> Medicamentos</h3>
+                <button onclick="openMedicationModal()" class="btn-add">
+                    <i class="fas fa-plus"></i> Adicionar Medicamento
+                </button>
+                <div id="medications-list"></div>
+            </div>
+
+            <!-- Estatísticas Rápidas -->
+            <div class="card">
+                <h3><i class="fas fa-chart-line"></i> Estatísticas da Semana</h3>
+                <div id="stats"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ficha Médica -->
+    <div id="medical-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMedicalModal()">&times;</span>
+            <h2>Ficha Médica</h2>
+            <form id="medical-form">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Altura (cm):</label>
+                        <input type="number" id="altura" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label>Peso (kg):</label>
+                        <input type="number" id="peso" step="0.01">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Tipo Sanguíneo:</label>
+                    <select id="tipo_sanguineo">
+                        <option value="">Selecione</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Alergias:</label>
+                    <textarea id="alergias" rows="3" placeholder="Ex: Penicilina, pólen, etc."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Doenças Crônicas:</label>
+                    <textarea id="doencas" rows="3" placeholder="Ex: Diabetes, Hipertensão, etc."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Salvar Ficha</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Atividade -->
+    <div id="activity-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeActivityModal()">&times;</span>
+            <h2>Registrar Atividade</h2>
+            <form id="activity-form">
+                <div class="input-group">
+                    <label>Atividade:</label>
+                    <input type="text" id="atividade" required placeholder="Ex: Caminhada, Corrida, Musculação">
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Duração (minutos):</label>
+                        <input type="number" id="duracao" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Calorias:</label>
+                        <input type="number" id="calorias">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Observações:</label>
+                    <textarea id="obs_atividade" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Salvar Atividade</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Medicamento -->
+    <div id="medication-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMedicationModal()">&times;</span>
+            <h2>Adicionar Medicamento</h2>
+            <form id="medication-form">
+                <div class="input-group">
+                    <label>Nome do Medicamento:</label>
+                    <input type="text" id="nome_medicamento" required>
+                </div>
+                <div class="input-group">
+                    <label>Dosagem:</label>
+                    <input type="text" id="dosagem" placeholder="Ex: 500mg, 1 comprimido">
+                </div>
+                <div class="input-group">
+                    <label>Horário:</label>
+                    <input type="time" id="horario" required>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Data Início:</label>
+                        <input type="date" id="data_inicio" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Data Fim:</label>
+                        <input type="date" id="data_fim">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Adicionar Medicamento</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
